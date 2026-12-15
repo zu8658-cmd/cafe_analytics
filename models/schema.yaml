@@ -1,0 +1,40 @@
+version: 2
+models:
+  - name: stg_sales
+    description: 카페 주문/매출 분석용 모델
+    columns:
+      - name: order_id
+        description: 주문 식별자
+        data_tests:
+          - not_null
+          - unique
+      - name: store_id
+        description: 주문이 발생한 매장 식별자
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_store_master')
+                field: store_id
+  - name: stg_store_master
+    description: "카페 매장 기준 정보를 정리한 모델"
+    columns:
+      - name: store_id
+        description: "매장 고유 식별자"
+        data_tests:
+          - not_null
+          - unique
+      - name: store_type
+        description: 매장 유형
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Street', 'Mall', 'Office', 'Tourist']
+  - name: mart_store_sales
+    description: 매장별 주문 건수, 판매 수량, 총 매출액을 집계한 데이터 마트
+    columns:
+      - name: store_id
+        description: 매장 고유 식별자
+        data_tests:
+          - not_null
+          - unique
